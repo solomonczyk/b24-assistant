@@ -1,0 +1,14 @@
+# Битрикс24 настройки
+B24_WEBHOOK_URL=https://your-domain.bitrix24.ru/rest/1/your_webhook_code/
+B24_USER_ID=1
+
+# Настройки приложения
+DEBUG=True
+LOG_LEVEL=INFO
+
+# База данных (опционально, пока используем память)
+DATABASE_URL=sqlite:///./b24_assistant.db
+
+# Дополнительные настройки
+APP_HOST=0.0.0.0
+APP_PORT=8000

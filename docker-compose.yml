@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  b24-assistant:
+    build: .
+    container_name: b24-assistant
+    ports:
+      - "8010:8010"
+    environment:
+      - B24_WEBHOOK_URL=${B24_WEBHOOK_URL}
+      - B24_USER_ID=${B24_USER_ID}
+      - DEBUG=False
+      - LOG_LEVEL=INFO
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8010
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8010/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Опционально: PostgreSQL вместо SQLite
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: b24-assistant-db
+  #   environment:
+  #     POSTGRES_DB: b24_assistant
+  #     POSTGRES_USER: b24_user
+  #     POSTGRES_PASSWORD: secure_password
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+  # Опционально: Redis для кэширования
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: b24-assistant-redis
+  #   restart: unless-stopped
+
+# volumes:
+#   postgres_data:

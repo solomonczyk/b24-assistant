@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B24 Assistant - Демо</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            padding: 40px 0;
+        }
+        .header h1 {
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 1.2em;
+            margin: 10px 0;
+            opacity: 0.9;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .feature-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #4a5568;
+        }
+        .feature-description {
+            text-align: center;
+            color: #666;
+            line-height: 1.6;
+        }
+        .api-demo {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .demo-section {
+            margin: 20px 0;
+        }
+        .demo-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .result-box {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .status.online {
+            background: #d4edda;
+            color: #155724;
+        }
+        .input-group {
+            margin: 15px 0;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .input-group input {
+            width: 200px;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 B24 Assistant</h1>
+            <p>Умный помощник для автоматизации бизнес-процессов в Битрикс24</p>
+            <div class="status online">🟢 Сервер запущен</div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <div class="feature-title">Планирование дня</div>
+                <div class="feature-description">
+                    Автоматическое создание плана дня с учетом приоритетов задач, 
+                    встреч и свободного времени. Умные рекомендации по оптимизации.
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <div class="feature-title">Управление встречами</div>
+                <div class="feature-description">
+                    Создание, редактирование встреч. Автоматическое предложение 
+                    оптимального времени на основе календарей участников.
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <div class="feature-title">Календарь и аналитика</div>
+                <div class="feature-description">
+                    Анализ загруженности, поиск свободных слотов, оптимизация 
+                    расписания. Еженедельные обзоры эффективности.
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⏰</div>
+                <div class="feature-title">Умные напоминания</div>
+                <div class="feature-description">
+                    Создание напоминаний с привязкой к задачам и встречам. 
+                    Статистика выполнения и повторяющиеся напоминания.
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <div class="feature-title">Система уведомлений</div>
+                <div class="feature-description">
+                    Автоматические планы дня в 8:00, еженедельные отчеты, 
+                    напоминания о важных событиях прямо в Битрикс24.
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <div class="feature-title">REST API</div>
+                <div class="feature-description">
+                    20+ endpoints для интеграции с любыми системами. 
+                    Полная документация и интерактивное тестирование.
+                </div>
+            </div>
+        </div>
+
+        <div class="api-demo">
+            <h2>🧪 Демо API</h2>
+            <p>Протестируйте основные функции ассистента:</p>
+
+            <div class="demo-section">
+                <h3>Проверка состояния системы</h3>
+                <button class="demo-button" onclick="testHealth()">Проверить здоровье системы</button>
+                <button class="demo-button" onclick="testNotificationStatus()">Статус уведомлений</button>
+                <div id="health-result" class="result-box" style="display: none;"></div>
+            </div>
+
+            <div class="demo-section">
+                <h3>Планирование дня</h3>
+                <div class="input-group">
+                    <label>ID пользователя:</label>
+                    <input type="number" id="user-id" value="1" placeholder="Введите ID пользователя">
+                </div>
+                <button class="demo-button" onclick="getDailyPlan()">Получить план дня</button>
+                <button class="demo-button" onclick="getUserTasks()">Получить задачи</button>
+                <div id="planner-result" class="result-box" style="display: none;"></div>
+            </div>
+
+            <div class="demo-section">
+                <h3>Календарь и встречи</h3>
+                <button class="demo-button" onclick="getCalendarEvents()">События календаря</button>
+                <button class="demo-button" onclick="getFreeSlots()">Свободные слоты</button>
+                <button class="demo-button" onclick="getWeeklyOverview()">Обзор недели</button>
+                <div id="calendar-result" class="result-box" style="display: none;"></div>
+            </div>
+
+            <div class="demo-section">
+                <h3>Напоминания</h3>
+                <button class="demo-button" onclick="getUserReminders()">Получить напоминания</button>
+                <button class="demo-button" onclick="getReminderStats()">Статистика напоминаний</button>
+                <div id="reminders-result" class="result-box" style="display: none;"></div>
+            </div>
+
+            <div class="demo-section">
+                <h3>📚 Полная документация API</h3>
+                <p>Для полного списка всех endpoints и интерактивного тестирования:</p>
+                <button class="demo-button" onclick="window.open('http://localhost:8002/docs', '_blank')">
+                    Открыть Swagger UI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8002';
+
+        async function makeApiCall(endpoint, resultElementId) {
+            const resultElement = document.getElementById(resultElementId);
+            resultElement.style.display = 'block';
+            resultElement.textContent = 'Загрузка...';
+
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`);
+                const data = await response.json();
+                resultElement.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultElement.textContent = `Ошибка: ${error.message}`;
+            }
+        }
+
+        function testHealth() {
+            makeApiCall('/health', 'health-result');
+        }
+
+        function testNotificationStatus() {
+            makeApiCall('/notifications/status', 'health-result');
+        }
+
+        function getDailyPlan() {
+            const userId = document.getElementById('user-id').value;
+            makeApiCall(`/planner/daily-plan`, 'planner-result');
+        }
+
+        function getUserTasks() {
+            const userId = document.getElementById('user-id').value;
+            makeApiCall(`/planner/tasks/${userId}`, 'planner-result');
+        }
+
+        function getCalendarEvents() {
+            const userId = document.getElementById('user-id').value;
+            makeApiCall(`/calendar/events/${userId}`, 'calendar-result');
+        }
+
+        function getFreeSlots() {
+            const userId = document.getElementById('user-id').value;
+            makeApiCall(`/calendar/free-slots/${userId}`, 'calendar-result');
+        }
+
+        function getWeeklyOverview() {
+            const userId = document.getElementById('user-id').value;
+            makeApiCall(`/calendar/weekly/${userId}`, 'calendar-result');
+        }
+
+        function getUserReminders() {
+            const userId = document.getElementById('user-id').value;
+            makeApiCall(`/reminders/user/${userId}`, 'reminders-result');
+        }
+
+        function getReminderStats() {
+            const userId = document.getElementById('user-id').value;
+            makeApiCall(`/reminders/statistics/${userId}`, 'reminders-result');
+        }
+    </script>
+</body>
+</html>
